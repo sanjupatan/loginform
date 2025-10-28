@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Forgot Password / Personal Details</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+<body>
+  <div class="login-container">
+    <div id="loginForm" class="loginForm">
+      <h2>LOGIN</h2>
+      <form id="loginFormElement">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required />
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+
+        <button type="button" class="login-btn" onclick="showPersonalDetails()">Login</button>
+      </form>
+
+      <p><a href="#" onclick="showForgotForm()">Forgot Password?</a></p>
+    </div>
+    
+    <div id="forgotForm" class="loginForm" style="display: none;">
+      <h2>FORGOT PASSWORD</h2>
+      <form id="forgotFormElement">
+        <div class="input-group">
+          <label for="resetEmail">Enter your Email</label>
+          <input type="email" id="resetEmail" name="resetEmail" required />
+        </div>
+        <button type="submit" class="login-btn">Get a Code</button>
+      </form>
+      <p><a href="#" onclick="showLoginForm()">Back to Login</a></p>
+    </div>
+  
+    <div id="personalDetails" class="personallist" style="display: none;">
+      <h3>Future Invo Employee Dashboards</h3>
+      <h2>Personal Details</h2>
+      <form id="personalFormElement">
+        <div class="personalinput">
+  <label for="fullName">Full Name*</label>
+  <input type="text" id="fullName" placeholder="As Per Aadhaar" name="fullName" required />
+
+  <label for="fatherName">Father Name*</label>
+  <input type="text" id="fatherName" placeholder="Enter your fatherName" name="fatherName" required />
+
+  <label for="address">Address*</label>
+  <input type="text" id="address" placeholder="Enter your address" name="address" required />
+
+  <label for="permanentAddress">Permanent Address*</label>
+  <input type="text" id="permanentAddress"  name="permanentAddress" required />
+
+  <div class="row">
+    <div class="col">
+      <label for="bloodGroup">Blood Group*</label>
+      <input type="text" id="bloodGroup" name="bloodGroup" required />
+    </div>
+    <div class="col">
+      <label for="mobile">Mobile*</label>
+      <input type="tel" id="mobile" name="mobile" required />
+    </div>
+  </div>
+
+  <label for="email">Email*</label>
+  <input type="email" id="email" name="email" required />
+  <div class="row">
+    <div class="col">
+  <label for="emergency">Emergency Name*</label>
+  <input type="tel" id="emergency" name="emergency" required />
+  </div>
+  <div class="col">
+  <label for="emergency">Emergency Contact Number*</label>
+  <input type="tel" id="emergency" name="emergency" required />
+  </div>
+  </div>
+
+</div>
+
+
+        <button type="button" class="save-btn" onclick="showLoginForm()">Save</button>
+        <button type="button" class="save-next-btn" onclick="showEducationDetails()"> Next</button>
+      </form>
+    </div>
+
+    <div id="educationDetails" class="educationlist" style="display: none;">
+      <h2>Educational Details</h2>
+      <form id="educationFormElement">
+        <div class="educationinput">
+          <b><h3>SSC*</h3></b>
+          
+<div class="inline-fields">
+  <input type="text" id="sscSchoolName" placeholder="School Name" name="sscSchoolName" required />
+  <input type="number" id="sscHTNo" placeholder="Hall Ticket Number" name="sscHTNo" required />
+  <input type="tel" id="sscPassoutYear" placeholder="Passout Year" name="sscPassoutYear" required />
+</div><br>
+<div class="col">
+
+<div class="row">
+  
+  <input type="number" placeholder="Enter Percentage" required/>
+<label for="sscDocument">Upload Document:</label>
+<input type="file" id="sscDocument" name="sscDocument" accept=".pdf,.doc,.docx,.txt" required />
+</div>
+</div>
+
+          
+          <b><h3>Intermediate*</h3></b>
+          
+          <div class="inline-fields">
+          <input type="text"  placeholder="College Name" name="interCollegeName" required />
+          <input type="number" placeholder="Hall Ticket Number" name="interHTNo" required />
+          <input type="tel"  placeholder="Passout Year" name="interPassoutYear" required />
+          </div><br>
+          <div class="col">
+          <div class="row">
+          <input type="number" placeholder="Enter Percentage" required/>
+          <label for="interDocument">Upload Document:</label>
+          <input type="file" id="interDocument" name="interDocument" accept=".pdf,.doc,.docx,.txt" required />
+          </div>
+          </div>
+          <b><h3>Graduation*</h3></b>
+          <div class="inline-fields">
+          <input type="text" placeholder="College Name" name="gradCollegeName" required />
+          <input type="tel"  placeholder="Passout Year" name="gradPassoutYear" required />
+          <input type="number"  placeholder="Reg Number" name="interHTNo" required />
+          </div><br>
+          <div class="col">
+          <div class="row">
+          <input type="number" placeholder="Enter Percentage" required/>
+          <label for="gradDocument">Upload Document:</label>
+          <input type="file"  name="gradDocument" accept=".pdf,.doc,.docx,.txt" required />
+          </div>
+          </div>
+          
+          <b><h3>Post Graduation(Optional)</h3></b>
+          <div class="inline-fields">
+          <input type="text"  placeholder="College Name" name="postGradCollegeName" />
+          <input type="tel"  placeholder="Passout Year" name="postGradPassoutYear" />
+          <input type="number"  placeholder="Reg Number" name="interHTNo" required />
+        </div><br>
+        <div class="col">
+          <div class="row">
+          <input type="number" placeholder="Enter Percentage" required/>
+          <label for="postGradDocument">Upload Document:</label>
+          <input type="file"  name="postGradDocument" accept=".pdf,.doc,.docx,.txt" />
+          </div>
+          </div>
+          <div class="certificates-header">
+  <h3>Other Certificates (Optional)</h3>
+  <form id="certificateForm">
+  <div id="certificateContainer" class="certificate-container"></div>  
+  <button type="button" class="add-cert-btn" onclick="addCertificate()">+
+  </button><br><br>
+</form>
+</div>
+
+<div id="certificates" class="certificate-container">
+ 
+</div>
+
+        </div>
+
+        <button type="button" class="save-btn" onclick="showPersonalDetails()">Back</button>
+        <button type="button" class="save-next-btn" onclick="showInternshipDetails()">Next</button>
+      </form>
+    </div>
+
+    <div id="internshipDetailsSection" class="internship-section" style="display: none;">
+  <b><h2>Internships</h2></b>
+  <form id="internshipFormElement">
+    <label>
+      <input type="radio" name="internship" value="yes" onclick="toggleInternship(true)">
+      Yes
+    </label>
+    <label>
+      <input type="radio" name="internship" value="no" onclick="toggleInternship(false)">
+      No
+    </label><br>
+
+    <div id="internshipDetails" style="display: none; margin-top: 15px;">
+      <div class="row">
+        <div class="col">
+          <label for="companyName">Company Name:</label> 
+          <input type="text"  name="companyName" placeholder="Enter company name" required/>
+        </div>
+        <div class="col">
+          <label for="designation">Designation:</label> 
+          <input type="text"  name="designation" placeholder="Enter designation" required/>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <label for="poc">POC Name:</label> 
+          <input type="text"  name="pocname" placeholder="Enter poc name" required title="POC is your supervisor like team lead manager.">
+        </div>
+        <div class="col">
+          <label for="poc">POC Email:</label> 
+          <input type="text"  name="pocemail" placeholder="Enter poc Email" required/>
+        </div>
+        <div class="col">
+          <label for="poc">POC Phone:</label> 
+          <input type="text"  name="poccontact" placeholder="Enter poc contact" required >
+        </div>
+      </div>
+      <div class="row">
+        
+        <div class="col">
+          <label for="doj">Date of Joining:</label> 
+          <input type="date" id="doj" name="doj" required/>
+        </div>
+        <div class="col">
+          <label for="dor">Date of Relieving:</label> 
+          <input type="date" id="dor" name="dor" required>
+        </div>
+        <div class="col">
+          <label for="offerLetter">Certificate:</label> 
+          <input type="file"  name="offerLetterDocument" accept=".pdf,.doc,.docx,.txt" required/>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="save-btn" onclick="showEducationDetails()">Back</button>
+    <button type="button" class="save-next-btn" onclick="showExperienceDetails()">Next</button>
+  </form>
+</div>
+
+
+    <div id="experienceDetailsSection" class="experience-section" style="display: none;">
+      <b><h2>Work Experience</h2></b>
+      <form id="experienceFormElement">
+        <label>
+          <input type="radio" name="experience" value="yes" onclick="toggleExperience(true)">
+          Yes
+        </label>
+        <label>
+          <input type="radio" name="experience" value="no" onclick="toggleExperience(false)">
+          No
+        </label><br>
+        <div id="experienceDetails" style="display: none; margin-top: 15px;">
+          <div class="row">
+          <div class="col">
+          <label for="companyName">Company Name:</label> 
+          <input type="text"  name="companyName" placeholder="Enter company name" required>
+           </div>
+           <div class="col">
+          <label for="doj">Date of Joining:</label> 
+          <input type="date" id="doj" name="doj" required>
+          </div>
+          <div class="col">
+          <label for="dor">Date of Relieving:</label>
+          <input type="date" id="dor" name="dor" required>
+          </div>
+           
+          </div>
+          <div class="row">
+            <div class="col">
+          <label for="designation">Designation:</label> 
+          <input type="text"  name="designation" placeholder="Enter designation" required>
+          
+          </div>
+          <div class="col">
+            <label for="poc">POC Name:</label> 
+          <input type="text"  name="pocname" placeholder="Enter poc name" required title="POC is your supervisor like team lead manager.">
+          </div>
+          <div class="col">
+            <label for="poc">POC Email:</label> 
+          <input type="text"  name="pocemail" placeholder="Enter poc Email" required>
+          </div>
+            <div class="col">
+            <label for="poc">POC Phone:</label> 
+          <input type="text"  name="pocphone" placeholder="Enter poc Phone" required >
+          </div>
+          
+          </div>
+          <div class="row">
+          <div class="col">
+          <label for="offerLetter">Offer Letter:</label>
+          <input type="file"  name="Offer Letter Documemnt" accept=".pdf,.doc,.docx,.txt" required/>
+          </div>
+          <div class="col">
+          <label for="postGradDocument">Pay Slips:</label>
+          <input type="file"  name="postGradDocument" accept=".pdf,.doc,.docx,.txt"required />
+          </div>
+          <div class="col">
+          <label for="postGradDocument">Relieving Letter:</label>
+          <input type="file"  name="postGradDocument" accept=".pdf,.doc,.docx,.txt"required />
+          </div>
+          </div>
+          
+        </div>
+
+        <button type="button" class="save-btn" onclick="showInternshipDetails()">Back</button>
+        <button type="button" class="save-next-btn" onclick="showOtherDetails()"> Next</button>
+      </form>
+    </div>
+    
+    <div id="otherDetails" class="other-details" style="display: none;">
+      <h2>Other Details</h2>
+      <form id="otherDetailsFormElement">
+        <h3>Aadhaar*</h3>
+        <div class="row">
+        <div class="col">
+        <label for="aadharNumber">Aadhaar Number</label>
+        <input type="text"  placeholder="Enter your aadhaar number" name="aadharNumber" required />
+        </div>
+        <div class="col">
+        <label>Upload Document:</label>
+        <input type="file" accept=".pdf,.doc,.docx,.txt" />
+        </div>
+        </div>
+        <h3>PAN*</h3>
+        <div class="row">
+        <div class="col">
+        <label for="panNumber">PAN Number</label>
+        <input type="text"  placeholder="Enter your aadhaar number" name="panNumber" required />
+        </div>
+        <div class="col"> 
+        <label>Upload Document:</label>
+        <input type="file" accept=".pdf,.doc,.docx,.txt" />
+        </div>
+        </div>
+        <h3>Bank Details*</h3>
+        <div class="row">
+          <div class="col">
+        <label for="bankName">Bank Name</label>
+        <input type="text"  placeholder="Enter your Bankname" name="bankName" required />
+        </div>
+        <div class="col">
+        <label for="branchName">Branch Name</label>
+        <input type="text"  placeholder="Enter your Branchname" name="branchName" required />
+        </div>
+        <div class="col">
+        <label for="accountNumber">Account Number</label>
+        <input type="text" placeholder="Enter your acc number" name="accountNumber" required />
+        </div>
+        </div>
+        <div class="row">
+        <div class="col">
+        <label for="ifscCode">IFSC Code</label>
+        <input type="text"  placeholder="Enter your ifsc code" name="ifscCode" required />
+        
+        </div>
+        <div class="col"> 
+        <label>Upload Document:</label>
+        <input type="file" accept=".pdf,.doc,.docx,.txt" />
+        </div>
+        </div>
+        
+
+        <h3>Voter Card</h3>
+        <div class="row">
+        <div class="col">
+        <label for="voterid">Voter ID</label>
+        <input type="text"  placeholder="Enter your voter ID" name="voterid"/>
+        </div>
+        <div class="col">
+        <label>Upload Document:</label>
+        <input type="file" accept=".pdf,.doc,.docx,.txt" />
+        </div>
+        </div>
+        <h3>Driving Licence</h3>
+        <div class="row">
+        <div class="col">
+        <label for="Licencenumber">Licence Number</label>
+        <input type="text"  placeholder="Enter your Licence number"  name="Licencenumber"/>
+        </div>
+        <div class="col">
+        <label>Upload Document:</label>
+        <input type="file" accept=".pdf,.doc,.docx,.txt" />
+        </div>
+        </div>
+
+       <h3>Other Documents</h3>
+        <button type="button" id="addDocBtn" class="add-doc-btn" onclick="addDoc()">+</button><br><br> 
+        <div id="docContainer" class="doc-container"></div>
+        <button type="button" class="save-btn" onclick="showExperienceDetails()">Back</button>
+       <button type="button" class="save-next-btn" onclick="showPreview()">Preview</button>
+
+      </form>
+    </div>
+    <div id="previewSection" class="preview-section" style="display: none;">
+  <h2>Preview Your Details</h2>
+  <div id="previewContent"></div>
+  <button type="button" class="save-btn" onclick="showOtherDetails()">Back</button>
+  <button type="button" class="save-next-btn" onclick="showThankYou()">Submit</button>
+</div>
+  <div id="thankYouSection" style="display: none; text-align: center; padding: 50px; background: rgba(255,255,255,0.9); border-radius: 20px; width: 80%; max-width: 700px; margin: auto;">
+  <h2>Thank You!</h2>
+  <p>Your response has been submitted successfully.</p>
+</div>
+</div>
+
+  
+
+
+  <script>
+   function addCertificate() {
+  const container = document.getElementById("certificateContainer");
+
+ 
+  const certBlock = document.createElement("div");
+  certBlock.classList.add("certificate-entry");
+
+  certBlock.innerHTML = `
+    <hr>
+    <div class="row">
+      <div class="col">
+        <label>Course Name:</label>
+        <input type="text" name="courseName" required title="Enter the name of your certification course.">
+      </div>
+      <div class="col">
+        <label>Institute Name:</label>
+        <input type="text" name="instituteName" required title="Enter the name of the institution or platform.">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label>Certificate Number:</label>
+        <input type="text" name="certificateNumber" required title="Enter the unique ID or certificate number.">
+      </div>
+      <div class="col">
+        <label>Upload Certificate:</label>
+        <input type="file" name="certificateFile" accept=".pdf,.jpg,.png" required title="Upload your certificate file.">
+      </div>
+    </div>
+
+    <button type="button" class="remove-cert-btn" onclick="removeCertificate(this)">
+      <i class="fa-solid fa-trash"></i>
+    </button>
+  `;
+
+  container.appendChild(certBlock);
+
+  const addBtn = document.querySelector('.add-cert-btn');
+  addBtn.parentElement.appendChild(addBtn);
+}
+
+function removeCertificate(button) {
+  button.parentElement.remove();
+}
+
+
+
+
+function addDoc() {
+  const container = document.getElementById("docContainer");
+
+  const docBlock = document.createElement("div");
+  docBlock.classList.add("doc-entry");
+
+  docBlock.innerHTML = `
+    <hr>
+    <div class="row">
+        <div class="col">
+       <label for="accountNumber">Document Name</label>
+        <input type="text" id="accountNumber" name="accountNumber" required />
+        <label for="accountNumber">Document Number</label>
+        <input type="text" id="accountNumber" name="accountNumber" required />
+       </div>
+         <div class="col">
+        <label for="accountNumber">Issuing Authority</label>
+        <input type="text" id="accountNumber" name="accountNumber" required />
+        <label>Upload Document:</label>
+        <input type="file" accept=".pdf,.doc,.docx,.txt" />
+        </div>
+        </div>
+
+    <button type="button" class="remove-doc-btn" onclick="removeDoc(this)">
+      <i class="fa-solid fa-trash"></i> Remove
+    </button>
+  `;
+
+  container.appendChild(docBlock);
+
+  const addBtn = document.querySelector('.add-doc-btn');
+  container.appendChild(addBtn);
+}
+
+function removeDoc(button) {
+  button.parentElement.remove();
+}
+
+
+function toggleInternship(isinternship) {
+    const details = document.getElementById("internshipDetails");
+    details.style.display = isinternship ? "block" : "none";
+  }
+
+  function toggleExperience(isExperienced) {
+    const details = document.getElementById("experienceDetails");
+    details.style.display = isExperienced ? "block" : "none";
+  }
+
+  function showLoginForm() {
+    document.getElementById("loginForm").style.display = "block";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("internshipDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "none";
+    document.getElementById("previewSection").style.display = "none";
+  }
+
+  function showForgotForm() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "block";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("internshipDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "none";
+     document.getElementById("previewSection").style.display = "none";
+  }
+
+  function showPersonalDetails() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "block";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("internshipDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "none";
+    document.getElementById("previewSection").style.display = "none";
+  }
+
+  function showEducationDetails() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "block";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("internshipDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "none";
+ document.getElementById("previewSection").style.display = "none";
+  }
+
+  function showInternshipDetails() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("internshipDetailsSection").style.display = "block";
+    document.getElementById("otherDetails").style.display = "none";
+     document.getElementById("previewSection").style.display = "none";
+    
+  }
+
+  function showExperienceDetails() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "block";
+    document.getElementById("internshipDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "none";
+     document.getElementById("previewSection").style.display = "none";
+    
+  }
+
+  function showOtherDetails() {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("forgotForm").style.display = "none";
+    document.getElementById("personalDetails").style.display = "none";
+    document.getElementById("educationDetails").style.display = "none";
+    document.getElementById("experienceDetailsSection").style.display = "none";
+    document.getElementById("internshipDetailsSection").style.display = "none";
+    document.getElementById("otherDetails").style.display = "block";
+     document.getElementById("previewSection").style.display = "none";
+    
+  }
+
+
+function showPreview() {
+  document.getElementById("loginForm").style.display = "none";
+  document.getElementById("forgotForm").style.display = "none";
+  document.getElementById("personalDetails").style.display = "none";
+  document.getElementById("educationDetails").style.display = "none";
+  document.getElementById("experienceDetailsSection").style.display = "none";
+  document.getElementById("internshipDetailsSection").style.display = "none";
+  document.getElementById("otherDetails").style.display = "none";
+
+ 
+  document.getElementById("previewSection").style.display = "block";
+
+ 
+  const fullName = document.getElementById("fullName").value;                         
+  const fatherName = document.getElementById("fatherName").value;
+  const address = document.getElementById("address").value;
+  const permanentAddress = document.getElementById("permanentAddress").value;
+  const bloodGroup = document.getElementById("bloodGroup").value;
+  const mobile = document.getElementById("mobile").value;
+  const email = document.getElementById("email").value;
+  const emergency = document.getElementById("emergency").value;
+
+
+  const sscSchool = document.getElementById("sscSchoolName").value;
+  const sscHT = document.getElementById("sscHTNo").value;
+  const sscYear = document.getElementById("sscPassoutYear").value;
+
+  const interCollege = document.getElementById("interCollegeName").value;
+  const interHT = document.getElementById("interHTNo").value;
+  const interYear = document.getElementById("interPassoutYear").value;
+  
+  const gradCollege = document.getElementById("gradCollegeName").value;
+  const gradYear = document.getElementById("gradPassoutYear").value;
+
+  const postGradCollege = document.getElementById("postGradCollegeName").value;
+  const postGradYear = document.getElementById("postGradPassoutYear").value;
+ 
+   let internship = '';
+  const intYes = document.querySelector('input[name="internship"][value="yes"]').checked;
+  if (intYes) {
+    internship = `
+      <p><b>Company Name:</b> ${document.getElementById("companyName").value}</p>
+      <p><b>Designation:</b> ${document.getElementById("designation").value}</p>
+      <p><b>Date of Joining:</b> ${document.getElementById("doj").value}</p>
+      <p><b>Date of Relieving:</b> ${document.getElementById("dor").value}</p>
+    `;
+  } else {
+    internship = '<p>No </p>';
+  }
+
+
+  let experience = '';
+  const expYes = document.querySelector('input[name="experience"][value="yes"]').checked;
+  if (expYes) {
+    experience = `
+      <p><b>Company Name:</b> ${document.getElementById("companyName").value}</p>
+      <p><b>Designation:</b> ${document.getElementById("designation").value}</p>
+      <p><b>Date of Joining:</b> ${document.getElementById("doj").value}</p>
+      <p><b>Date of Relieving:</b> ${document.getElementById("dor").value}</p>
+    `;
+  } else {
+    experience = '<p>No Experience</p>';
+  }
+
+ 
+  const aadhar = document.getElementById("aadharNumber").value;
+  const pan = document.getElementById("panNumber").value;
+  const bankName = document.getElementById("bankName").value;
+  const account = document.getElementById("accountNumber").value;
+  const ifsc = document.getElementById("ifscCode").value;
+  const branch = document.getElementById("branchName").value;
+
+  
+  const certContainer = document.getElementById("certificates");
+  let certificatesHTML = '';
+  const certs = certContainer.querySelectorAll('.certificate-entry');
+  certs.forEach((cert, index) => {
+    const institute = cert.querySelector('input[placeholder="Institute Name"]').value;
+    const course = cert.querySelector('input[placeholder="Course Name"]').value;
+    certificatesHTML += `<p><b>Certificate ${index + 1}:</b> ${institute} - ${course}</p>`;
+  });
+
+ 
+  const previewHTML = `
+    <h3>Personal Details</h3>
+    <p><b>Full Name:</b> ${fullName}</p>
+    <p><b>Father Name:</b> ${fatherName}</p>
+    <p><b>Address:</b> ${address}</p>
+    <p><b>Permanent Address:</b> ${permanentAddress}</p>
+    <p><b>Blood Group:</b> ${bloodGroup}</p>
+    <p><b>Mobile:</b> ${mobile}</p>
+    <p><b>Email:</b> ${email}</p>
+    <p><b>Emergency Contact:</b> ${emergency}</p>
+
+    <h3>Education Details</h3>
+    <p><b>SSC:</b> ${sscSchool}, Hall Ticket: ${sscHT}, Passout Year: ${sscYear}</p>
+    <p><b>Intermediate:</b> ${interCollege}, Hall Ticket: ${interHT}, Passout Year: ${interYear}</p>
+    <p><b>Graduation:</b> ${gradCollege}, Passout Year: ${gradYear}</p>
+    ${postGradCollege ? `<p><b>Post Graduation:</b> ${postGradCollege}, Passout Year: ${postGradYear}</p>` : ''}
+    
+    <h3>Internship</h3>
+    ${internship}
+
+    <h3>Experience</h3>
+    ${experience}
+
+    <h3>Other Certificates</h3>
+    ${certificatesHTML || '<p>No Certificates</p>'}
+
+    <h3>Other Details</h3>
+    <p><b>Aadhar:</b> ${aadhar}</p>
+    <p><b>PAN:</b> ${pan}</p>
+    <p><b>Bank Name:</b> ${bankName}</p>
+    <p><b>Account Number:</b> ${account}</p>
+    <p><b>IFSC Code:</b> ${ifsc}</p>
+    <p><b>Branch Name:</b> ${branch}</p>
+  `;
+
+  document.getElementById("previewContent").innerHTML = previewHTML;
+}
+
+function showThankYou() {
+
+  document.getElementById("loginForm").style.display = "none";
+  document.getElementById("forgotForm").style.display = "none";
+  document.getElementById("personalDetails").style.display = "none";
+  document.getElementById("educationDetails").style.display = "none";
+  document.getElementById("internshipDetailsSection").style.display = "none";
+  document.getElementById("experienceDetailsSection").style.display = "none";
+  document.getElementById("otherDetails").style.display = "none";
+  document.getElementById("previewSection").style.display = "none";
+
+
+  document.getElementById("thankYouSection").style.display = "block";
+}
+
+  
+</script>
+</body>
+</html>
